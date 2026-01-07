@@ -1,0 +1,44 @@
+1. Write a program to navigate "https://www.saucedemo.com/" and check if it is navigated to that URL or not using conditional statement and print the result.
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class VerifyURL {
+
+    public static void main(String[] args) {
+
+      
+        WebDriver driver = new ChromeDriver();
+
+        String expectedURL = "https://www.saucedemo.com/";
+
+        driver.get(expectedURL);
+
+        String actualURL = driver.getCurrentUrl();
+
+        if (actualURL.equals(expectedURL)) {
+            System.out.println("PASS: Successfully navigated to SauceDemo website");
+        } else {
+            System.out.println("FAIL: Navigation failed");
+        }
+
+      
+        driver.quit();
+    }
+}
+2. Write a program to navigate a site in Edge browser (headless mode) and print the title of the website.
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
+public class EdgeHeadlessDemo {
+    public static void main(String[] args) {
+        EdgeOptions options = new EdgeOptions();
+        options.addArguments("--headless");
+        WebDriver driver = new EdgeDriver(options);   
+        driver.get("https://www.saucedemo.com/");
+        String title = driver.getTitle();
+        System.out.println("Website Title: " + title);
+        driver.quit();
+    }
+}
